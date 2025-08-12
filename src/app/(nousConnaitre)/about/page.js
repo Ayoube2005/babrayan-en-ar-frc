@@ -1,9 +1,13 @@
-"use client";
+// src/app/(nousconnaitre)/about/page.js
+'use client'; // TRÈS IMPORTANT : Cette directive rend le composant client.
 
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-// import presidentImage from "../../../assets/PHOTO/members/Fatima Zohra Ratibe.jpeg";
+import { FormattedMessage, useIntl } from 'react-intl';
+import { LocaleContext } from '@/components/IntlProviderClient';
+
+// Importations des images locales
 import lampe from "../../../assets/PNG/lampe.png";
 import sign from "../../../assets/PNG/flaiche.png";
 import soleil from "../../../assets/PNG/SOLEIL.png";
@@ -12,20 +16,23 @@ import pen from "../../../assets/PNG/pen.png";
 import book from "../../../assets/PNG/book.png";
 import star from "../../../assets/PNG/yellow_star.png";
 
-
 export default function About() {
   const [showMore, setShowMore] = useState(false);
+  const intl = useIntl();
+  const { currentLocale, changeLocale } = useContext(LocaleContext);
+
+  const handleLanguageChange = (event) => {
+    changeLocale(event.target.value);
+  };
 
   const values = [
-    { icon: "./about/solidariter.png", title: "SOLIDARITÉ" },
-    { icon: "../about/engagemennnt.png", title: "ENGAGEMENT" },
-    { icon: "../about/egalite.png", title: "ÉGALITÉ DES CHANCES" },
-    {
-      icon: "./about/responsabilité.png",
-      title: "RESPONSABILITÉ SOCIALE ET DURABLE",
-    },
-    { icon: "./about/inovation.png", title: "INNOVATION ET ADAPTABILITÉ" },
+    { icon: "./about/solidariter.png", id: "values.solidarity", defaultMessage: "SOLIDARITÉ" },
+    { icon: "../about/engagemennnt.png", id: "values.engagement", defaultMessage: "ENGAGEMENT" },
+    { icon: "../about/egalite.png", id: "values.equalityOfOpportunity", defaultMessage: "ÉGALITÉ DES CHANCES" },
+    { icon: "./about/responsabilité.png", id: "values.socialResponsibility", defaultMessage: "RESPONSABILITÉ SOCIALE ET DURABLE" },
+    { icon: "./about/inovation.png", id: "values.innovationAdaptability", defaultMessage: "INNOVATION ET ADAPTABILITÉ" },
   ];
+
   return (
     <main>
       {/* first section: nous connaitre */}
@@ -40,7 +47,7 @@ export default function About() {
             src="https://firebasestorage.googleapis.com/v0/b/bab-rayan-b04a0.firebasestorage.app/o/about%2F12.jpg?alt=media&token=92fc5f75-54e6-488a-89d9-b86f9f7595ff"
             alt="Cooking Activity"
             layout="fill"
-            objectfit="cover"
+            objectFit="cover"
             className="opacity-80 object-cover"
           />
         </div>
@@ -51,13 +58,17 @@ export default function About() {
           transition={{ duration: 1 }}
         >
           <div className="p-6 max-w-xl text-left absolute bottom-6 right-8">
-            <h2 className="text-4xl font-bold mb-4">NOUS CONNAÎTRE</h2>
+            <h2 className="text-4xl font-bold mb-4">
+              <FormattedMessage
+                id="about.knowUsTitle"
+                defaultMessage="NOUS CONNAÎTRE"
+              />
+            </h2>
             <p className="text-md italic leading-relaxed">
-              L’association Bab Rayan, reconnue d’utilité publique, accompagne
-              depuis 2014 les enfants vulnérables vers un avenir prometteur. Par
-              la protection, l’éducation, la formation et l’insertion
-              professionnelle, elle les aide à devenir des citoyens autonomes et
-              responsables.
+              <FormattedMessage
+                id="about.knowUsText"
+                defaultMessage="L'association Bab Rayan, reconnue d'utilité publique, accompagne depuis 2014 les enfants vulnérables vers un avenir prometteur. Par la protection, l'éducation, la formation et l'insertion professionnelle, elle les aide à devenir des citoyens autonomes et responsables."
+              />
             </p>
           </div>
         </motion.div>
@@ -65,10 +76,13 @@ export default function About() {
 
       {/* mot de presidente */}
       <div className="w-full bg-[url('/white_back.png')] bg-cover bg-center py-16 px-6">
-        <h1 className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
-          MOT DE LA PRÉSIDENTE
+        <div className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
+          <FormattedMessage
+            id="about.presidentWordTitle"
+            defaultMessage="MOT DE LA PRÉSIDENTE"
+          />
           <div className="w-24 md:w-48 h-2 bg-yellow-300 absolute left-1/2 transform -translate-x-1/2 mt-2"></div>
-        </h1>
+        </div>
         <motion.div
           className="max-w-7xl mx-auto flex flex-col items-center pt-8 md:flex-row md:items-start"
           initial={{ opacity: 0, y: 50 }}
@@ -86,14 +100,17 @@ export default function About() {
                 src="https://firebasestorage.googleapis.com/v0/b/bab-rayan-b04a0.firebasestorage.app/o/about%2Fpresedente.jpeg?alt=media&token=8b80bf81-19f6-4e8c-b37d-d8f55afb5f44"
                 alt="Présidente"
                 layout="fill"
-                objectfit="cover"
+                objectFit="cover"
               />
             </div>
             <h3 className="text-center mt-4 text-xl font-bold text-red-600">
               FATIMA ZOHRA HAMROUDI RATIBE
             </h3>
             <p className="text-center text-sm text-red-600">
-              Fondatrice présidente de l’association BAB RAYAN
+              <FormattedMessage
+                id="about.presidentTitle"
+                defaultMessage="Fondatrice présidente de l'association BAB RAYAN"
+              />
             </p>
           </motion.div>
 
@@ -105,18 +122,16 @@ export default function About() {
             viewport={{ once: true }}
           >
             <p className="text-gray-800 md:text-lg font-semibold leading-relaxed mb-4">
-              Au cours de cette décennie, notre dévouement inébranlable envers
-              la protection, l&apos;éducation, la formation, et l&apos;insertion
-              professionnelle des enfants en difficulté a été la pierre
-              angulaire de notre action à Bab Rayan. <br /> Guidés par des
-              valeurs nobles, notre boussole morale reste ferme, et nous sommes
-              fiers de reconnaître Sa Majesté le Roi Mohammed VI comme une
-              source inépuisable d&apos;inspiration et de motivation.
+              <FormattedMessage
+                id="about.presidentWord1"
+                defaultMessage="Au cours de cette décennie, notre dévouement inébranlable envers la protection, l'éducation, la formation, et l'insertion professionnelle des enfants en difficulté a été la pierre angulaire de notre action à Bab Rayan. Guidés par des valeurs nobles, notre boussole morale reste ferme, et nous sommes fiers de reconnaître Sa Majesté le Roi Mohammed VI comme une source inépuisable d'inspiration et de motivation."
+              />
             </p>
             <p className="text-gray-800 md:text-lg font-semibold leading-relaxed mb-6">
-              Les initiatives de Bab Rayan ont évolué, démontrant notre
-              engagement croissant envers la construction d&apos;un avenir
-              prometteur pour les enfants que nous servons.
+              <FormattedMessage
+                id="about.presidentWord2"
+                defaultMessage="Les initiatives de Bab Rayan ont évolué, démontrant notre engagement croissant envers la construction d'un avenir prometteur pour les enfants que nous servons."
+              />
             </p>
             {showMore && (
               <motion.p
@@ -125,18 +140,10 @@ export default function About() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                Nous avons tracé une trajectoire ascendante, passant d&apos;un
-                simple projet de protection à un modèle de vie holistique,
-                méticuleusement conçu pour façonner des citoyens marocains
-                productifs et fiers. En rendant hommage à nos partenaires
-                publics et privés, nous contemplons avec satisfaction les
-                réussites passées tout en tournant résolument notre regard vers
-                l&apos;avenir. Nous sommes convaincus que des miracles attendent
-                ces enfants qui méritent un avenir meilleur. En unissant nos
-                forces, nous continuerons d&apos;inscrire des chapitres positifs
-                dans l&apos;histoire de Bab Rayan. Ensemble, nous formons une
-                communauté déterminée à faire une différence durable. Merci à
-                chacun de vous pour votre engagement et votre soutien continu.
+                <FormattedMessage
+                  id="about.presidentWordMore"
+                  defaultMessage="Nous avons tracé une trajectoire ascendante, passant d'un simple projet de protection à un modèle de vie holistique, méticuleusement conçu pour façonner des citoyens marocains productifs et fiers. En rendant hommage à nos partenaires publics et privés, nous contemplons avec satisfaction les réussites passées tout en tournant résolument notre regard vers l'avenir. Nous sommes convaincus que des miracles attendent ces enfants qui méritent un avenir meilleur. En unissant nos forces, nous continuerons d'inscrire des chapitres positifs dans l'histoire de Bab Rayan. Ensemble, nous formons une communauté déterminée à faire une différence durable. Merci à chacun de vous pour votre engagement et votre soutien continu."
+                />
               </motion.p>
             )}
             <motion.button
@@ -145,11 +152,15 @@ export default function About() {
               whileTap={{ scale: 0.9 }}
               onClick={() => setShowMore(!showMore)}
             >
-              {showMore ? "Voir moins" : "Voir plus"}
+              {intl.formatMessage({
+                id: showMore ? "about.viewLess" : "about.viewMore",
+                defaultMessage: showMore ? "Voir moins" : "Voir plus"
+              })}
             </motion.button>
           </motion.div>
         </motion.div>
       </div>
+
       {/* Vision Section */}
       <motion.div
         className="relative bg-pink-100 py-12 px-6"
@@ -157,31 +168,30 @@ export default function About() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        {/* Decorative Image */}
         <Image
           src={star}
-          className="w-20 md:w-60 absolute buttom-[-2%] md:buttom-[-2%] left-[80%] md:left-[80%] md:hidden lg:block"
-          alt="Les Ftours Bab Rayan"
+          className="w-20 md:w-60 absolute bottom-[-2%] md:bottom-[-2%] left-[80%] md:left-[80%] md:hidden lg:block"
+          alt="Étoile décorative"
         />
         <Image
           src={book}
-          className="w-40 md:w-60 absolute buttom-[-2%] md:buttom-[-2%] right-[70%] md:right-[86%]"
-          alt="Les Ftours Bab Rayan"
+          className="w-40 md:w-60 absolute bottom-[-2%] md:bottom-[-2%] right-[70%] md:right-[86%]"
+          alt="Livre décoratif"
         />
         <Image
           src={pen}
           className="w-20 md:w-40 absolute top-[20%] md:top-[40%] left-[80%] md:left-[86%] md:hidden lg:block"
-          alt="Les Ftours Bab Rayan"
+          alt="Stylo décoratif"
         />
         <Image
           src={cloud}
           className="w-30 md:w-44 absolute top-[20%] md:top-[35%] right-[65%] md:right-[78%]"
-          alt="Les Ftours Bab Rayan"
+          alt="Nuage décoratif"
         />
         <Image
           src={soleil}
           className="w-36 md:w-48 absolute top-[100%] md:top-[40%] left-[60%] md:left-[60%]"
-          alt="Les Ftours Bab Rayan"
+          alt="Soleil décoratif"
         />
 
         <div className="max-w-6xl mx-auto text-center">
@@ -193,23 +203,31 @@ export default function About() {
           >
             {/* Vision Section */}
             <div className="mb-12">
-              <p className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
-                NOTRE VISION
+              <div className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
+                <FormattedMessage
+                  id="about.ourVisionTitle"
+                  defaultMessage="NOTRE VISION"
+                />
                 <div className="w-24 md:w-48 h-2 bg-yellow-300 absolute left-1/2 transform -translate-x-1/2 mt-2"></div>
-              </p>
+              </div>
               <p className="text-xl md:text-3xl font-bold text-gray-800 italic">
-                « Parce que chaque enfant mérite un bon départ dans la vie »
+                <FormattedMessage
+                  id="about.ourVisionQuote"
+                  defaultMessage="« Parce que chaque enfant mérite un bon départ dans la vie »"
+                />
               </p>
             </div>
 
             {/* Mission Section */}
             <div className="mt-12">
-              <h1 className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
-                MISSION GLOBALE
+              <div className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
+                <FormattedMessage
+                  id="about.globalMissionTitle"
+                  defaultMessage="MISSION GLOBALE"
+                />
                 <div className="w-24 md:w-48 h-2 bg-yellow-300 absolute left-1/2 transform -translate-x-1/2 mt-2"></div>
-              </h1>
+              </div>
               <div className="grid md:grid-cols-2 gap-6 items-center">
-                {/* Left Side: Image */}
                 <motion.div
                   className="flex justify-center"
                   initial={{ scale: 0.9, opacity: 0 }}
@@ -220,15 +238,14 @@ export default function About() {
                   <div className="overflow-hidden rounded-xl shadow-lg">
                     <Image
                       src="https://firebasestorage.googleapis.com/v0/b/bab-rayan-b04a0.firebasestorage.app/o/about%2F6.jpg?alt=media&token=823c0780-9fe8-462c-8b94-5ec8ea249c50"
-                      alt="Group of children"
+                      alt="Groupe d'enfants"
                       width={500}
                       height={300}
-                      objectfit="cover"
+                      objectFit="cover"
                     />
                   </div>
                 </motion.div>
 
-                {/* Right Side: Text */}
                 <motion.div
                   className="text-left md:pt-16 md:my-auto"
                   initial={{ x: 50, opacity: 0 }}
@@ -237,11 +254,10 @@ export default function About() {
                   viewport={{ once: true }}
                 >
                   <p className="text-gray-800 text-xl text-center md:text-start md:text-2xl italic font-bold leading-relaxed">
-                    Notre mission est de protéger, d’éduquer et de former les
-                    enfants et jeunes en difficulté pour leur offrir un avenir
-                    digne, autonome et enrichissant. Grâce à nos programmes
-                    holistiques, nous les accompagnons sur la voie de la
-                    réussite personnelle et professionnelle.
+                    <FormattedMessage
+                      id="about.globalMissionText"
+                      defaultMessage="Notre mission est de protéger, d'éduquer et de former les enfants et jeunes en difficulté pour leur offrir un avenir digne, autonome et enrichissant. Grâce à nos programmes holistiques, nous les accompagnons sur la voie de la réussite personnelle et professionnelle."
+                    />
                   </p>
                 </motion.div>
               </div>
@@ -259,10 +275,13 @@ export default function About() {
         viewport={{ once: true }}
       >
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
-            NOS VALEURS
+          <div className="p-4 text-2xl md:text-4xl font-bold text-center mb-8 relative">
+            <FormattedMessage
+              id="about.ourValuesTitle"
+              defaultMessage="NOS VALEURS"
+            />
             <div className="w-24 md:w-48 h-2 bg-yellow-300 absolute left-1/2 transform -translate-x-1/2 mt-2"></div>
-          </h1>
+          </div>
 
           {/* Values Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
@@ -276,26 +295,27 @@ export default function About() {
                 viewport={{ once: true }}
               >
                 <p className="text-yellow-300 text-6xl">
-                  <img src={value.icon} className="w-36 h-36" alt="" />{" "}
+                  <img src={value.icon} className="w-36 h-36" alt={value.defaultMessage} />
                 </p>
                 <p className="text-xl font-semibold text-center">
-                  {value.title}
+                  <FormattedMessage
+                    id={value.id}
+                    defaultMessage={value.defaultMessage}
+                  />
                 </p>
               </motion.div>
             ))}
           </div>
         </div>
-        {/* Decorative Background Arrow */}
         <Image
           src={sign}
           className="w-30 md:w-80 absolute top-[4%] md:top-[1%] right-[65%] md:right-[84%]"
-          alt="Les Ftours Bab Rayan"
+          alt="Flèche décorative"
         />
-
         <Image
           src={lampe}
-          className="w-20 md:w-40 absolute top-[2%] md:top-[2%] left-[80%] md:hidden lg:block  md:left-[80%]"
-          alt="Les Ftours Bab Rayan"
+          className="w-20 md:w-40 absolute top-[2%] md:top-[2%] left-[80%] md:hidden lg:block md:left-[80%]"
+          alt="Lampe décorative"
         />
       </motion.div>
     </main>

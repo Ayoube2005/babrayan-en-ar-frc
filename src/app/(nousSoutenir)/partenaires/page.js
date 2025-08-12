@@ -1,11 +1,14 @@
-"use client";
+"use client"; // Keep this line at the top
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useIntl } from 'react-intl'; // Import useIntl
 
 export default function Partenaires() {
+  const intl = useIntl(); // Initialize intl
+
   const institutionnels = [
-    { src: "/partenaires/wilaya.PNG", alt: "Logo 1" },
+    { src: "/partenaires/wilaya.PNG", alt: "Logo 1" }, // alt text might need translation IDs later
     { src: "/partenaires/ministere.PNG", alt: "Logo 2" },
     { src: "/partenaires/Ministère de l'éducation .png", alt: "Logo 3" },
     { src: "/partenaires/maarif.PNG", alt: "Logo 4" },
@@ -105,119 +108,119 @@ export default function Partenaires() {
     { src: "/partenaires/bel.png", alt: "Logo 10" },
   ];
 
-    const fadeIn = {
-      hidden: { opacity: 0, y: 50 },
-      visible: { opacity: 1, y: 0 },
-    };
-  
-    const staggerContainer = {
-      hidden: { opacity: 0 },
-      visible: {
-        opacity: 1,
-        transition: {
-          staggerChildren: 0.1,
-        },
+  const fadeIn = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0 },
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
       },
-    };
+    },
+  };
 
   return (
-    <main className="">
-    <div className="bg-white py-10">
-      <h1 className="p-4 text-2xl md:text-4xl font-bold text-center mb-16 relative">
-        NOS PARTENAIRES
-        <div className="w-24 md:w-48 h-2 bg-yellow-300 absolute left-1/2 transform -translate-x-1/2 mt-2"></div>
-      </h1>
+      <main className="">
+        <div className="bg-white py-10">
+          <h1 className="p-4 text-2xl md:text-4xl font-bold text-center mb-16 relative">
+            {intl.formatMessage({ id: "partners.mainTitle" })}
+            <div className="w-24 md:w-48 h-2 bg-yellow-300 absolute left-1/2 transform -translate-x-1/2 mt-2"></div>
+          </h1>
 
-      {/* INSTITUTIONNELS */}
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <div className="bg-red-700 text-yellow-300 text-3xl font-bold py-2 px-4 rounded-xl inline-block">
-          PARTENAIRES INSTITUTIONNELS
-        </div>
-        <motion.div
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 py-16 mt-8"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          {institutionnels.map((partner, index) => (
+          {/* INSTITUTIONNELS */}
+          <div className="max-w-7xl mx-auto px-4 text-center">
+            <div className="bg-red-700 text-yellow-300 text-3xl font-bold py-2 px-4 rounded-xl inline-block">
+              {intl.formatMessage({ id: "partners.institutionalTitle" })}
+            </div>
             <motion.div
-              key={index}
-              className="flex justify-center items-center"
-              variants={fadeIn}
-              whileHover={{ scale: 1.1 }}
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 py-16 mt-8"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
             >
-              <Image
-                src={partner.src}
-                alt={partner.alt}
-                width={700}
-                height={700}
-                className="object-contain h-20"
-              />
+              {institutionnels.map((partner, index) => (
+                  <motion.div
+                      key={index}
+                      className="flex justify-center items-center"
+                      variants={fadeIn}
+                      whileHover={{ scale: 1.1 }}
+                  >
+                    <Image
+                        src={partner.src}
+                        alt={partner.alt} // Keep alt as is for now, consider if these need dynamic translation later
+                        width={700}
+                        height={700}
+                        className="object-contain h-20"
+                    />
+                  </motion.div>
+              ))}
             </motion.div>
-          ))}
-        </motion.div>
-      </div>
+          </div>
 
-      {/* CFI */}
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <div className="bg-red-700 text-yellow-300 text-3xl font-bold py-2 px-4 rounded-xl inline-block">
-          PARTENAIRES CFI
-        </div>
-        <motion.div
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 py-16 gap-6 mt-8"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          {cfi.map((partner, index) => (
+          {/* CFI */}
+          <div className="max-w-7xl mx-auto px-4 text-center">
+            <div className="bg-red-700 text-yellow-300 text-3xl font-bold py-2 px-4 rounded-xl inline-block">
+              {intl.formatMessage({ id: "partners.cfiTitle" })}
+            </div>
             <motion.div
-              key={index}
-              className="flex justify-center items-center"
-              variants={fadeIn}
-              whileHover={{ scale: 1.1 }}
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 py-16 gap-6 mt-8"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
             >
-              <Image
-                src={partner.src}
-                alt={partner.alt}
-                width={600}
-                height={600}
-                className="object-contain h-20"
-              />
+              {cfi.map((partner, index) => (
+                  <motion.div
+                      key={index}
+                      className="flex justify-center items-center"
+                      variants={fadeIn}
+                      whileHover={{ scale: 1.1 }}
+                  >
+                    <Image
+                        src={partner.src}
+                        alt={partner.alt} // Keep alt as is for now
+                        width={600}
+                        height={600}
+                        className="object-contain h-20"
+                    />
+                  </motion.div>
+              ))}
             </motion.div>
-          ))}
-        </motion.div>
-      </div>
+          </div>
 
-      {/* PRIVÉS */}
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <div className="bg-red-700 text-yellow-300 text-3xl font-bold py-2 px-4 rounded-xl inline-block">
-          PARTENAIRES PRIVÉS
-        </div>
-        <motion.div
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 py-16 gap-6 mt-8"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          {prives.map((partner, index) => (
+          {/* PRIVÉS */}
+          <div className="max-w-7xl mx-auto px-4 text-center">
+            <div className="bg-red-700 text-yellow-300 text-3xl font-bold py-2 px-4 rounded-xl inline-block">
+              {intl.formatMessage({ id: "partners.privateTitle" })}
+            </div>
             <motion.div
-              key={index}
-              className="flex justify-center items-center"
-              variants={fadeIn}
-              whileHover={{ scale: 1.1 }}
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 py-16 gap-6 mt-8"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
             >
-              <Image
-                src={partner.src}
-                alt={partner.alt}
-                width={400}
-                height={400}
-                className="object-contain h-20"
-              />
+              {prives.map((partner, index) => (
+                  <motion.div
+                      key={index}
+                      className="flex justify-center items-center"
+                      variants={fadeIn}
+                      whileHover={{ scale: 1.1 }}
+                  >
+                    <Image
+                        src={partner.src}
+                        alt={partner.alt} // Keep alt as is for now
+                        width={400}
+                        height={400}
+                        className="object-contain h-20"
+                    />
+                  </motion.div>
+              ))}
             </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </div>
-  </main>
+          </div>
+        </div>
+      </main>
   );
 }
